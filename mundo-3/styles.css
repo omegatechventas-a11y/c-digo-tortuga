@@ -1,0 +1,1039 @@
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Trebuchet MS,Arial,sans-serif;background:#0db0cf;color:#102b3a}.app{height:100vh;display:grid;grid-template-columns:105px 43fr 57fr;background:linear-gradient(90deg,#071820 0 105px,#177d78 105px 48%,#28bfe9 48%)}.toolbar{background:#071820;padding:10px 7px;display:flex;flex-direction:column;gap:6px;align-items:center}.tool{width:88px;height:50px;border:0;border-radius:14px;background:#fff8e8;color:#07344a;font-weight:900;font-size:9px;cursor:pointer;box-shadow:0 3px 0 #c9bfac,0 6px 10px #0004;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.tool .i{font-size:20px;line-height:18px}.cond,.func{display:none;background:#e9dcff}.trash{margin-top:auto;background:#ff743b;color:white;box-shadow:0 3px 0 #ca4b21}.program{padding:14px 18px;height:100vh;display:flex;flex-direction:column;background:#177d78}.top{display:flex;gap:7px;align-items:center;min-height:66px;height:auto;flex-wrap:wrap;align-content:flex-start;padding-bottom:4px}.run{border:0;background:#f44343;color:#fff;font-size:20px;font-weight:900;border-radius:15px;padding:14px 20px;box-shadow:0 6px 0 #bf2222;cursor:pointer;white-space:nowrap}.run:before{content:"▶";margin-right:9px}.badge,.topbtn{background:#eafffb;border:0;border-radius:15px;padding:10px 12px;font-weight:900;box-shadow:0 3px 0 #0002;white-space:nowrap;cursor:pointer;color:#083b4f}.topbtn{background:#fff8e8}.workspace{flex:1;min-height:0;margin-top:10px;border:4px dashed #73eee65c;border-radius:24px;background:#00343a40;padding:18px 22px;overflow:auto}.hint{color:#e7fffb;font-size:14px;line-height:1.35}.programList{display:flex;flex-direction:column;align-items:flex-start}.cmd{display:flex;gap:9px;align-items:center;margin:7px 0;padding:10px 13px;background:#fff8e8;border-radius:12px;box-shadow:0 3px 0 #c6b99f;font-weight:900;font-size:13px;width:min(285px,94%);position:relative}.cmd small{background:#0aa5d8;color:white;border-radius:6px;padding:2px 6px}.cmd:not(:last-child)::after{content:"";position:absolute;left:22px;bottom:-13px;width:4px;height:13px;background:#73eee6;border-radius:4px;opacity:.75}.special{background:#eadcff}.game{height:100vh;padding:12px 18px 10px;display:grid;grid-template-rows:64px minmax(280px,1fr) 160px;justify-items:center;gap:7px;background:linear-gradient(#29b9e7 0 34%,#5ada69 34%);overflow:hidden;position:relative}.hud{display:flex;gap:12px;align-items:center;justify-content:center;width:100%;padding-right:68px;z-index:2}.counter{height:54px;min-width:122px;background:#fff8e8;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:21px;font-weight:900;box-shadow:0 4px 0 #0002}.counter .ico{font-size:26px}.pause{position:absolute;right:18px;top:12px;width:52px;height:52px;border:4px solid #fff;border-radius:16px;background:#147fb3;color:#fff;font-size:26px;font-weight:900;z-index:3}.boardWrap{position:relative;width:min(50vh,82%);max-width:510px;aspect-ratio:1/1;align-self:center;z-index:2}.board{width:100%;height:100%;display:grid;border:7px solid #5b9f21;border-radius:20px;overflow:hidden;box-shadow:0 8px 0 #3e7415,0 18px 28px #0003;background:#9fd328}.tile{position:relative;border:2px solid #3f741560;display:flex;align-items:center;justify-content:center;background:#b9e84d}.tile:nth-child(even){background:#9fd727}.apple{background:#ffe777!important;box-shadow:inset 0 0 24px white}.home{background:#d8f4ff!important}.item{z-index:2;font-size:33px;filter:drop-shadow(0 7px 2px #0002)}.bush{width:86%;height:70%;border-radius:25px;background:radial-gradient(circle at 25% 20%,#50d57b 0 26%,transparent 27%),radial-gradient(circle at 60% 18%,#4bd173 0 28%,transparent 29%),radial-gradient(circle at 38% 55%,#20a86a 0 40%,transparent 41%),#168b68;box-shadow:0 8px 0 #0d715b;z-index:3}.turtle{position:absolute;z-index:10;transition:all .28s ease,transform .18s ease;filter:drop-shadow(0 7px 2px #0003);pointer-events:none}.shape{position:absolute;inset:12%}.shell{position:absolute;left:20%;top:22%;width:52%;height:56%;background:radial-gradient(circle,#8bd34b,#2e9b42);border:4px solid #116b38;border-radius:50%}.head{position:absolute;right:4%;top:34%;width:28%;height:32%;background:#85d65a;border:4px solid #116b38;border-radius:50%}.leg{position:absolute;width:18%;height:18%;background:#85d65a;border:3px solid #116b38;border-radius:50%}.l1{left:17%;top:13%}.l2{left:17%;bottom:13%}.l3{right:25%;top:12%}.l4{right:25%;bottom:12%}.panel{width:min(700px,96%);align-self:start;background:#fffffff7;border-radius:18px;padding:10px 12px;box-shadow:0 6px 0 #0002;font-size:13px;line-height:1.24;z-index:2}.panel b{font-size:16px;color:#063b53}.status{margin-top:6px;padding:7px 9px;border-radius:12px;background:#e8f8ff;font-weight:800}.success{background:#dfffe6;color:#0a6b2c}.fail{background:#ffe0e0;color:#8a1010}.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:7px}.small{border:0;border-radius:11px;padding:7px 8px;background:#1187c8;color:white;font-weight:900;font-size:11px;cursor:pointer}.orange{background:#ff7a1a}.gray{background:#edf2f6;color:#173247}.green{background:#20a950}.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:99}.box{background:#fff;border-radius:22px;padding:22px;max-width:620px;margin:18px;box-shadow:0 8px 30px #0006;font-size:16px;line-height:1.4}.box button{border:0;background:#f44343;color:white;border-radius:12px;padding:12px 18px;font-weight:900;font-size:16px;cursor:pointer}.predBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.predBtns button{border:0;border-radius:10px;padding:9px 12px;font-weight:900;background:#fff8e8;cursor:pointer}@media(max-height:700px){.tool{height:43px;font-size:8px}.run{font-size:18px;padding:12px 17px}.top{min-height:56px}.game{grid-template-rows:52px minmax(235px,1fr) 142px}.panel{font-size:11.5px}.boardWrap{width:min(46vh,78%)}}.turtle.skin-blue .shell{background:radial-gradient(circle,#74d9ff,#2784d9);border-color:#145394}.turtle.skin-blue .head,.turtle.skin-blue .leg{background:#8ee7ff;border-color:#145394}.turtle.skin-red .shell{background:radial-gradient(circle,#ff9d7a,#e2452f);border-color:#8e1c17}.turtle.skin-red .head,.turtle.skin-red .leg{background:#ffb094;border-color:#8e1c17}.turtle.skin-purple .shell{background:radial-gradient(circle,#d7a7ff,#7d3fc7);border-color:#4e2084}.turtle.skin-purple .head,.turtle.skin-purple .leg{background:#ddb7ff;border-color:#4e2084}.turtle.skin-gold .shell{background:radial-gradient(circle,#ffe98a,#f0a51e);border-color:#9a6500}.turtle.skin-gold .head,.turtle.skin-gold .leg{background:#ffefad;border-color:#9a6500}.shopGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.shopItem{border:2px solid #e6e6e6;border-radius:14px;padding:12px;background:#fff8e8}.shopItem button{margin-top:8px;background:#1187c8!important;padding:9px 12px!important;font-size:13px!important}.qualityTag{display:inline-block;border-radius:10px;padding:5px 8px;background:#e8f8ff;font-weight:900;margin-top:6px}@media(max-width:1280px){.top{gap:7px}.run{font-size:18px;padding:12px 16px}.topbtn,.badge{padding:9px 11px;font-size:12px}}
+/* === Tema selva/arcade 2D inspirado en plataformas clásicas para el tablero === */
+.game{
+  background:
+    linear-gradient(#46b7e6 0 32%, #6ace53 32% 100%) !important;
+  position:relative; overflow:hidden;
+}
+.game::before{
+  content:"";
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(circle at 10% 84%, rgba(24,106,27,.45) 0 90px, transparent 91px),
+    radial-gradient(circle at 27% 88%, rgba(18,90,23,.45) 0 110px, transparent 111px),
+    radial-gradient(circle at 75% 86%, rgba(20,98,20,.45) 0 120px, transparent 121px),
+    radial-gradient(circle at 92% 84%, rgba(18,90,23,.45) 0 100px, transparent 101px),
+    repeating-linear-gradient(90deg, transparent 0 120px, rgba(88,55,16,.25) 120px 123px, transparent 123px 240px);
+}
+.boardWrap{
+  border-radius:22px !important;
+  background:linear-gradient(#58c6ef 0 18%, #8fda62 18% 100%) !important;
+  border:8px solid #6f3d12 !important;
+  box-shadow:0 10px 0 #4d2807, 0 18px 30px #00000035 !important;
+  overflow:hidden;
+}
+.boardWrap::before{
+  content:"JUNGLE ARCADE";
+  position:absolute; left:16px; top:12px; z-index:5;
+  font-weight:900; letter-spacing:1px;
+  color:#fff6d0; background:#7a3c13;
+  border:4px solid #f3d18f; border-radius:12px;
+  padding:4px 12px; text-shadow:2px 2px 0 #3e1a06;
+  box-shadow:0 4px 0 #53270a;
+}
+.boardWrap::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:0; height:14%;
+  background:repeating-linear-gradient(90deg,#8f5a26 0 20px,#a96c33 20px 40px);
+  border-top:4px solid #5d330f;
+}
+.board{
+  border:8px solid #6f3d12 !important;
+  background:#a4e065 !important;
+  box-shadow:inset 0 0 0 5px #d5f3ab;
+}
+.tile{
+  border:2px solid rgba(75,113,30,.45) !important;
+  background:
+    radial-gradient(circle at 20% 22%, rgba(255,255,255,.18) 0 4px, transparent 5px),
+    linear-gradient(180deg, rgba(255,255,255,.12), rgba(0,0,0,.04)),
+    repeating-linear-gradient(90deg,#b2e76c 0 18px,#9ddb59 18px 36px) !important;
+}
+.tile:nth-child(even){
+  background:
+    radial-gradient(circle at 72% 76%, rgba(255,255,255,.12) 0 4px, transparent 5px),
+    linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.05)),
+    repeating-linear-gradient(90deg,#a8de61 0 18px,#95d14f 18px 36px) !important;
+}
+.tile.apple{
+  background:linear-gradient(#ffec9b,#ffd95d) !important;
+  box-shadow:inset 0 0 0 4px #fff2af;
+}
+.tile.apple .item{filter:drop-shadow(0 3px 0 #8d6100);font-size:30px}
+.bush{
+  width:86%; height:86%;
+  background:
+    radial-gradient(circle at 30% 30%, #a0f47d 0 8px, transparent 9px),
+    linear-gradient(#3fc665,#1d9d55) !important;
+  border-radius:20px !important;
+  border:4px solid #116a37 !important;
+  box-shadow:inset 0 -8px 0 #0e8545, inset 0 0 0 3px #61dc89;
+  position:relative;
+}
+.bush::before{
+  content:""; position:absolute; left:18%; right:18%; bottom:-8%;
+  height:18%; border-radius:20px;
+  background:#6f3d12;
+}
+.tile.home{
+  background:linear-gradient(#a7e86a,#90d45a) !important;
+}
+.tile.home .item{font-size:31px;filter:drop-shadow(0 3px 0 #533000)}
+
+
+/* ===== Mejor tema jungle-arcade 2D para 102-136 ===== */
+.game{position:relative;overflow:hidden;background:linear-gradient(#53c0ef 0 58%, #67cf58 58% 86%, #8e6a38 86% 100%) !important}
+.game::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+radial-gradient(circle at 10% 90%, rgba(37,126,36,.45) 0 95px, transparent 96px),
+radial-gradient(circle at 32% 92%, rgba(35,118,31,.42) 0 130px, transparent 131px),
+radial-gradient(circle at 75% 91%, rgba(32,113,28,.42) 0 118px, transparent 119px),
+radial-gradient(circle at 94% 88%, rgba(33,110,27,.42) 0 100px, transparent 101px),
+radial-gradient(circle at 13% 16%, rgba(255,255,255,.88) 0 20px, transparent 21px),
+radial-gradient(circle at 17% 16%, rgba(255,255,255,.88) 0 16px, transparent 17px),
+radial-gradient(circle at 21% 16%, rgba(255,255,255,.88) 0 14px, transparent 15px),
+radial-gradient(circle at 78% 20%, rgba(255,255,255,.84) 0 18px, transparent 19px),
+radial-gradient(circle at 82% 20%, rgba(255,255,255,.84) 0 15px, transparent 16px),
+radial-gradient(circle at 86% 20%, rgba(255,255,255,.84) 0 13px, transparent 14px);
+}
+.right{position:relative}
+.right::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+repeating-linear-gradient(90deg, transparent 0 139px, rgba(88,55,16,.18) 139px 142px, transparent 142px 280px);}
+.boardWrap{position:relative;border-radius:28px !important;overflow:visible !important;
+background:linear-gradient(#6bd0f3 0 18%, #84d46f 18% 100%) !important;border:9px solid #6b390f !important;box-shadow:0 10px 0 #4a2507, 0 18px 30px rgba(0,0,0,.30) !important;padding:12px !important}
+.boardWrap::before{content:"JUNGLE ARCADE";position:absolute;left:50%;transform:translateX(-50%);top:-22px;z-index:20;white-space:nowrap;
+background:linear-gradient(#8a4d17,#70360f);color:#fff3c4;border:4px solid #f1ce8d;border-radius:14px;padding:5px 18px;font-weight:1000;font-size:15px;letter-spacing:.8px;text-shadow:2px 2px 0 #431c06;box-shadow:0 4px 0 #53280a;pointer-events:none}
+.boardWrap::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-8px;height:18%;border-radius:0 0 18px 18px;pointer-events:none;background:
+repeating-linear-gradient(90deg,#b37839 0 22px,#9c632a 22px 44px);box-shadow:inset 0 4px 0 #d39a5f}
+.board{position:absolute !important;inset:12px 12px 14% 12px;border:7px solid #78511f !important;border-radius:18px !important;overflow:hidden;background:#a8e06a !important;box-shadow:inset 0 0 0 4px #d7f3b6 !important}
+.tile{border:2px solid rgba(90,121,37,.42) !important;background:
+linear-gradient(180deg,rgba(255,255,255,.10),rgba(0,0,0,.04)),
+repeating-linear-gradient(90deg,#b4e670 0 18px,#a9dd66 18px 36px) !important}
+.tile:nth-child(even){background:
+linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.05)),
+repeating-linear-gradient(90deg,#a9de68 0 18px,#9ed45d 18px 36px) !important}
+.apple{background:linear-gradient(#fff0a0,#ffdc6a) !important;box-shadow:inset 0 0 0 3px #fff1ae, inset 0 0 16px rgba(255,255,255,.5)!important}
+.apple .item{filter:drop-shadow(0 2px 0 #956200);font-size:30px !important}
+.home{background:linear-gradient(#e7ffd5,#cbf39d) !important}
+.home .item{font-size:29px !important;filter:drop-shadow(0 2px 0 #315b15)}
+.bush{width:78% !important;height:78% !important;border-radius:50% !important;box-shadow:0 7px 0 #7d3f14 !important;position:relative;background:
+radial-gradient(circle at 35% 30%, #b6ff7d 0 11%, transparent 12%),
+radial-gradient(circle at 66% 36%, #57d463 0 34%, #17a14d 35% 100%) !important;border:4px solid #0b7844 !important}
+.bush::before{content:"";position:absolute;left:22%;right:22%;bottom:-7px;height:16%;border-radius:20px;background:#8f5222;box-shadow:inset 0 2px 0 #b7773d}
+
+
+/* ===== Tienda premium con tortugas personalizadas ===== */
+.turtle.custom-skin .shape{
+  inset:-8%;
+  background-image:var(--skin-img);
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  border-radius:18%;
+  filter:drop-shadow(0 7px 3px rgba(0,0,0,.25));
+}
+.turtle.custom-skin .shape>*{display:none!important}
+.shopGrid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  margin-top:12px!important;
+}
+.shopItem{
+  border:2px solid #e6e6e6!important;
+  border-radius:16px!important;
+  padding:12px!important;
+  background:#fff8e8!important;
+  box-shadow:0 3px 0 rgba(0,0,0,.12)!important;
+}
+.shopItem .shopImg{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  border-radius:14px;
+  display:block;
+  margin-bottom:8px;
+  border:3px solid #fff;
+  box-shadow:0 4px 10px rgba(0,0,0,.18);
+}
+.shopItem.free .shopImg{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#dff7d8;
+  font-size:48px;
+  border-radius:14px;
+  margin-bottom:8px;
+  min-height:120px;
+}
+.shopItem button{
+  margin-top:8px!important;
+  background:#1187c8!important;
+  color:#fff!important;
+  padding:9px 12px!important;
+  font-size:13px!important;
+}
+.shopPrice{font-weight:900;color:#7a4c00}
+@media(max-width:640px){.shopGrid{grid-template-columns:1fr!important}}
+
+
+/* ===== Tienda refinada de tortugas FIX ===== */
+.turtle.custom-skin .shape{inset:-10% !important;background-image:var(--skin-img);background-position:center center;background-repeat:no-repeat;background-size:contain;filter:drop-shadow(0 6px 4px rgba(0,0,0,.22));}
+.turtle.custom-skin .shape>*{display:none !important}
+.shopBox{max-width:min(900px,94vw) !important;width:min(900px,94vw) !important;padding:18px 18px 16px !important;border-radius:24px !important;background:linear-gradient(180deg,#fff,#f5fbff) !important;}
+.shopHeader{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 10px;flex-wrap:wrap}.shopTitle{font-size:22px;color:#0b4770;font-weight:900;display:block}.shopSub{font-size:13px;color:#4b6980}.shopStars{background:linear-gradient(180deg,#fff8d6,#ffe98a);border:2px solid #f3c63c;border-radius:16px;padding:10px 14px;min-width:140px;text-align:center}.shopStars span{display:block;font-size:12px;color:#7b5800;font-weight:700}.shopStars b{font-size:22px;color:#6a4a00}.shopNote{background:#edf7ff;border:1px solid #cfe9fb;color:#28526a;border-radius:14px;padding:10px 12px;margin:6px 0 14px;font-size:13px}.shopGrid{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(180px,1fr)) !important;gap:14px !important;margin-top:0 !important}.shopItem{border:2px solid #dfeef8 !important;border-radius:18px !important;padding:12px !important;background:#fff !important;box-shadow:0 6px 14px rgba(17,135,200,.08) !important;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:320px}.shopItem.active{border-color:#2cb36a !important;box-shadow:0 0 0 3px rgba(44,179,106,.12),0 8px 18px rgba(0,0,0,.08) !important}.shopImgWrap{width:100%;aspect-ratio:1/1;border-radius:18px;background:radial-gradient(circle at 50% 35%,#fff 0%,#f1f8ff 70%,#e6f3ff 100%);border:1px solid #dbe9f4;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;padding:10px}.shopImg{width:100%;height:100%;object-fit:contain;display:block}.shopName{font-size:15px;font-weight:900;color:#124260;line-height:1.15;min-height:34px;display:flex;align-items:center;justify-content:center}.shopPrice{margin-top:4px;font-weight:900;color:#7a4c00;font-size:14px}.shopTag{margin-top:6px;font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px;display:inline-block}.shopTag.free{background:#ddf7e7;color:#167345}.shopTag.owned{background:#e7f2ff;color:#1d5f9f}.shopTag.locked{background:#fff1d8;color:#9c6200}.shopItem button{margin-top:auto !important;width:100%;border:0 !important;border-radius:12px !important;background:#1187c8 !important;color:#fff !important;padding:10px 12px !important;font-size:13px !important;font-weight:900 !important}.shopItem.active button{background:#20a950 !important}@media(max-width:640px){.shopBox{padding:14px !important}.shopGrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}.shopItem{min-height:270px;padding:10px !important}.shopName{font-size:13px;min-height:30px}}@media(max-width:480px){.shopGrid{grid-template-columns:1fr 1fr !important}}
+
+
+/* ===== Tienda exacta solicitada: inicial + exploradora + junior + programadora ===== */
+.turtle.custom-skin .shape{
+  inset:-14% !important;
+  background-image:var(--skin-img);
+  background-position:center center;
+  background-repeat:no-repeat;
+  background-size:contain;
+  filter:drop-shadow(0 6px 4px rgba(0,0,0,.22));
+}
+.turtle.custom-skin .shape>*{display:none !important}
+.shopBox{
+  max-width:min(850px,94vw) !important;
+  width:min(850px,94vw) !important;
+}
+.shopGrid{
+  display:grid !important;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr)) !important;
+  gap:14px !important;
+}
+.shopImgWrap{
+  background:radial-gradient(circle at 50% 40%,#ffffff 0%,#f2fbff 72%,#e6f3ff 100%) !important;
+}
+.shopImg{
+  object-fit:contain !important;
+  background:transparent !important;
+}
+
+
+/* ===== FIX definitivo: tortuga visible dentro del tablero ===== */
+.board{position:relative !important;}
+.turtle{display:block !important;opacity:1 !important;visibility:visible !important;}
+.turtle.custom-skin .shape{
+  background-image:var(--skin-img) !important;
+  background-size:contain !important;
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+  border-radius:0 !important;
+}
+
+
+/* ===== FIX sprite visible con imagen real dentro de la tortuga ===== */
+.turtle.custom-skin .shape{
+  inset:-10% !important;
+  background:none !important;
+  border-radius:0 !important;
+  overflow:visible !important;
+}
+.turtle.custom-skin .shape>*{display:none !important;}
+.turtle.custom-skin .shape>img.moveSprite{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  background:transparent !important;
+  border:0 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  transform-origin:center center;
+  pointer-events:none;
+}
+.turtle{z-index:999 !important;}
+
+
+
+/* ===== Mundo 3 final: playfield jungle arcade amplio sin rotulos ===== */
+.game{
+  grid-template-rows:60px minmax(410px,1fr) 150px !important;
+  gap:8px !important;
+  padding:12px 14px 10px !important;
+  background:
+    linear-gradient(#48b9e8 0 54%, #62cb56 54% 84%, #876139 84% 100%) !important;
+}
+.game::before{
+  background:
+    radial-gradient(circle at 11% 17%, rgba(255,255,255,.88) 0 19px, transparent 20px),
+    radial-gradient(circle at 15% 17%, rgba(255,255,255,.88) 0 16px, transparent 17px),
+    radial-gradient(circle at 19% 17%, rgba(255,255,255,.88) 0 13px, transparent 14px),
+    radial-gradient(circle at 82% 20%, rgba(255,255,255,.82) 0 18px, transparent 19px),
+    radial-gradient(circle at 86% 20%, rgba(255,255,255,.82) 0 14px, transparent 15px),
+    radial-gradient(circle at 9% 91%, rgba(30,109,29,.42) 0 105px, transparent 106px),
+    radial-gradient(circle at 30% 94%, rgba(26,97,27,.40) 0 138px, transparent 139px),
+    radial-gradient(circle at 76% 92%, rgba(28,101,27,.40) 0 132px, transparent 133px),
+    radial-gradient(circle at 95% 90%, rgba(28,92,26,.40) 0 112px, transparent 113px) !important;
+}
+.hud{padding-right:64px !important}
+.counter{height:52px !important;min-width:118px !important;border-radius:16px !important}
+#worldGuideBtn{background:#e9f8d9;color:#173a21}
+.boardWrap{
+  width:min(68vh,96%) !important;
+  max-width:660px !important;
+  min-width:min(390px,96%) !important;
+  aspect-ratio:1/1 !important;
+  padding:20px 20px 15% !important;
+  border:10px solid #5a2d0a !important;
+  border-radius:30px !important;
+  overflow:visible !important;
+  background:
+    linear-gradient(135deg, transparent 0 43%, rgba(117,70,24,.35) 43% 47%, transparent 47% 100%),
+    linear-gradient(45deg, transparent 0 40%, rgba(117,70,24,.28) 40% 44%, transparent 44% 100%),
+    linear-gradient(#55c2ec 0 18%, #7fd26b 18% 100%) !important;
+  box-shadow:0 12px 0 #3f1f07,0 22px 34px rgba(0,0,0,.32) !important;
+}
+.boardWrap::before{
+  content:"" !important;
+  position:absolute !important;
+  left:-11% !important;
+  right:-11% !important;
+  top:-18px !important;
+  height:92px !important;
+  z-index:0 !important;
+  pointer-events:none !important;
+  border-radius:28px 28px 10px 10px !important;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 64px, rgba(50,93,35,.55) 64px 70px, transparent 70px 132px),
+    linear-gradient(90deg, transparent 0 5%, #7c4616 5% 7%, transparent 7% 93%, #7c4616 93% 95%, transparent 95%),
+    linear-gradient(#7a4a1c 0 14px, transparent 14px 44px, #7a4a1c 44px 58px, transparent 58px) !important;
+  box-shadow:0 8px 0 rgba(61,31,8,.55) !important;
+}
+.boardWrap::after{
+  content:"" !important;
+  position:absolute !important;
+  left:-8px !important;
+  right:-8px !important;
+  bottom:-10px !important;
+  height:18% !important;
+  z-index:4 !important;
+  pointer-events:none !important;
+  border-radius:0 0 22px 22px !important;
+  background:
+    linear-gradient(180deg, rgba(255,220,150,.30), transparent 36%),
+    repeating-linear-gradient(90deg,#b97937 0 26px,#9c5d24 26px 52px) !important;
+  box-shadow:inset 0 5px 0 #d39a5f,0 5px 0 #512a0a !important;
+}
+.board{
+  position:absolute !important;
+  inset:24px 24px 17% 24px !important;
+  z-index:2 !important;
+  border:8px solid #654117 !important;
+  border-radius:22px !important;
+  background:#a8df65 !important;
+  box-shadow:inset 0 0 0 5px #d9f5ad,0 6px 0 rgba(63,31,7,.38) !important;
+}
+.tile{
+  border:2px solid rgba(80,116,34,.45) !important;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.05)),
+    repeating-linear-gradient(90deg,#b9ea72 0 20px,#a8de63 20px 40px) !important;
+}
+.tile:nth-child(even){
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.10),rgba(0,0,0,.05)),
+    repeating-linear-gradient(90deg,#aee46b 0 20px,#9dd55b 20px 40px) !important;
+}
+.apple{
+  background:linear-gradient(#fff2aa,#ffd967) !important;
+  box-shadow:inset 0 0 0 4px #fff2b9,inset 0 0 18px rgba(255,255,255,.52) !important;
+}
+.apple .item{font-size:32px !important;filter:drop-shadow(0 3px 0 #895900)}
+.home{background:linear-gradient(#efffdc,#c9ef92) !important}
+.home .item{font-size:30px !important;filter:drop-shadow(0 2px 0 #315b15)}
+.bush{
+  width:80% !important;
+  height:80% !important;
+  border-radius:50% !important;
+  border:4px solid #724016 !important;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255,232,120,.75) 0 9%, transparent 10%),
+    linear-gradient(90deg, transparent 0 38%, rgba(104,51,16,.45) 38% 45%, transparent 45% 55%, rgba(104,51,16,.45) 55% 62%, transparent 62%),
+    radial-gradient(circle at 58% 40%, #64d462 0 35%, #21a451 36% 100%) !important;
+  box-shadow:0 8px 0 #734114,inset 0 -7px 0 rgba(0,0,0,.18) !important;
+}
+.bush::before{
+  content:"" !important;
+  position:absolute !important;
+  left:22% !important;
+  right:22% !important;
+  bottom:-8px !important;
+  height:16% !important;
+  border-radius:20px !important;
+  background:#8f5222 !important;
+  box-shadow:inset 0 2px 0 #bd7a3c !important;
+}
+.panel{
+  width:min(760px,96%) !important;
+  min-height:132px !important;
+  padding:11px 14px !important;
+  border-radius:16px !important;
+}
+.panel b{font-size:15px !important}
+.status{margin-top:7px !important}
+@media(max-height:760px){
+  .game{grid-template-rows:54px minmax(315px,1fr) 138px !important;gap:6px !important}
+  .boardWrap{width:min(61vh,94%) !important;max-width:570px !important;min-width:min(330px,94%) !important}
+  .panel{min-height:124px !important;font-size:12px !important}
+}
+
+
+/* ===== Mundo 3 responsive: evita desbordes en pantallas estrechas ===== */
+@media(max-width:700px){
+  html,body{overflow:auto !important}
+  .app{
+    height:auto !important;
+    min-height:100vh !important;
+    grid-template-columns:82px minmax(0,1fr) !important;
+    grid-template-rows:minmax(380px,48vh) minmax(440px,52vh) !important;
+    background:#177d78 !important;
+  }
+  .toolbar{grid-row:1/3 !important;width:82px !important;padding:8px 5px !important}
+  .tool{width:70px !important;height:46px !important;font-size:8px !important;border-radius:12px !important}
+  .tool .i{font-size:18px !important}
+  .program{grid-column:2 !important;grid-row:1 !important;height:auto !important;min-height:0 !important;padding:8px 10px !important}
+  .top{min-height:auto !important;gap:6px !important}
+  .run{font-size:14px !important;padding:10px 12px !important;border-radius:13px !important}
+  .topbtn,.badge{font-size:11px !important;padding:8px 9px !important;border-radius:12px !important}
+  .workspace{margin-top:8px !important;padding:14px !important;border-radius:18px !important}
+  .game{
+    grid-column:2 !important;
+    grid-row:2 !important;
+    height:auto !important;
+    min-height:440px !important;
+    grid-template-rows:48px minmax(245px,1fr) 132px !important;
+    padding:8px !important;
+    gap:6px !important;
+  }
+  .hud{gap:5px !important;padding-right:46px !important}
+  .counter{min-width:66px !important;height:42px !important;font-size:14px !important;border-radius:13px !important}
+  .counter .ico{font-size:18px !important}
+  .pause{width:40px !important;height:40px !important;right:8px !important;top:8px !important;font-size:20px !important;border-radius:13px !important}
+  .boardWrap{
+    width:min(44vh,94%) !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    padding:14px 14px 15% !important;
+    border-width:7px !important;
+  }
+  .board{inset:14px 14px 17% 14px !important;border-width:6px !important;border-radius:18px !important}
+  .panel{min-height:120px !important;width:96% !important;padding:8px 10px !important;font-size:11px !important;border-radius:14px !important}
+  .panel b{font-size:13px !important}
+  .status{padding:6px 8px !important}
+  .controls{gap:5px !important}
+  .small{font-size:10px !important;padding:7px 5px !important}
+}
+
+
+/* ===== Mundo 3 fix: tablero limpio y tortuga visible ===== */
+.boardWrap{
+  width:min(58vh,82%) !important;
+  max-width:560px !important;
+  min-width:0 !important;
+  aspect-ratio:1/1 !important;
+  padding:18px !important;
+  border:9px solid #5a2d0a !important;
+  border-radius:26px !important;
+  overflow:visible !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.04)),
+    linear-gradient(#74c9ef 0 20%, #7cd468 20% 100%) !important;
+  box-shadow:0 10px 0 #3f1f07,0 18px 28px rgba(0,0,0,.28) !important;
+}
+.boardWrap::before,
+.boardWrap::after{
+  content:"" !important;
+  display:none !important;
+}
+.board{
+  position:absolute !important;
+  inset:18px !important;
+  z-index:3 !important;
+  border:8px solid #6a4317 !important;
+  border-radius:20px !important;
+  overflow:hidden !important;
+  background:#a8df65 !important;
+  box-shadow:inset 0 0 0 5px #d9f5ad,0 6px 0 rgba(63,31,7,.35) !important;
+}
+.turtle{
+  z-index:9999 !important;
+  display:block !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.turtle .shape{
+  filter:drop-shadow(0 6px 3px rgba(0,0,0,.28));
+}
+@media(max-width:700px){
+  .boardWrap{
+    width:min(42vh,94%) !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    padding:12px !important;
+    border-width:7px !important;
+  }
+  .board{
+    inset:12px !important;
+    border-width:6px !important;
+  }
+}
+
+
+/* ===== Mundo 3 fix definitivo: sin area externa detras del tablero ===== */
+.boardWrap{
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  padding:0 !important;
+  border-radius:0 !important;
+  overflow:visible !important;
+}
+.boardWrap::before,
+.boardWrap::after{
+  content:"" !important;
+  display:none !important;
+}
+.board{
+  position:absolute !important;
+  inset:0 !important;
+  z-index:3 !important;
+  border:8px solid #6a4317 !important;
+  border-radius:20px !important;
+  overflow:hidden !important;
+  background:#a8df65 !important;
+  box-shadow:0 8px 0 #3f1f07,0 14px 22px rgba(0,0,0,.24),inset 0 0 0 5px #d9f5ad !important;
+}
+.turtle{
+  z-index:9999 !important;
+  display:block !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+@media(max-width:700px){
+  .boardWrap{
+    width:min(42vh,94%) !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    padding:0 !important;
+    border:0 !important;
+  }
+  .board{
+    inset:0 !important;
+    border-width:6px !important;
+  }
+}
+
+
+/* ===== Mundo 3 pedagogia: procedimientos claros ===== */
+.tool.func{
+  background:#efe7ff !important;
+  border-color:#d6c0ff !important;
+  color:#17253a !important;
+}
+.tool.func .i{
+  color:#4a2a98 !important;
+  font-size:19px !important;
+}
+.tool.func small{
+  display:block !important;
+  margin-top:2px !important;
+  color:#33235d !important;
+  font-size:8px !important;
+  font-weight:900 !important;
+  line-height:1.05 !important;
+  text-transform:none !important;
+}
+.world3Intro{
+  display:grid;
+  gap:12px;
+  color:#eaffff;
+}
+.world3Intro h3{
+  margin:0;
+  font-size:22px;
+  color:#ffffff;
+}
+.world3Intro p{
+  margin:0;
+  max-width:760px;
+  line-height:1.4;
+}
+.world3IntroGrid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.world3IntroCard{
+  border:2px solid rgba(114,218,209,.45);
+  border-radius:8px;
+  padding:10px 12px;
+  background:rgba(255,255,255,.07);
+}
+.world3IntroCard b{
+  color:#fff5c4;
+}
+@media(max-width:700px){
+  .world3Intro h3{font-size:17px}
+  .world3IntroGrid{grid-template-columns:1fr}
+  .world3IntroCard{padding:8px 9px}
+}
+
+
+/* ===== Mundo 3 mision: captura y deposito ===== */
+.tile.home{
+  background:
+    radial-gradient(circle at 50% 44%, rgba(255,255,255,.65) 0 18%, transparent 19%),
+    linear-gradient(#ffe4a8,#f4b55a) !important;
+  box-shadow:inset 0 0 0 5px rgba(108,62,14,.35), inset 0 0 22px rgba(255,255,255,.45) !important;
+}
+.tile.home .item{
+  font-size:31px !important;
+  filter:drop-shadow(0 3px 0 #533000) !important;
+}
+
+
+/* ===== Fix transparencia tortugas tienda: PNG reales sin fondo ===== */
+.turtle.custom-skin,
+.turtle.custom-skin .shape{
+  background:transparent !important;
+  background-image:none !important;
+}
+.turtle.custom-skin .shape{
+  overflow:visible !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.turtle.custom-skin .shape>img.moveSprite{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  background:transparent !important;
+}
+.shopImg{
+  background:transparent !important;
+}
+
+/* ===== Mejoras de accesibilidad y estabilidad visual ===== */
+button:focus-visible,
+.tool:focus-visible,
+.small:focus-visible,
+.topbtn:focus-visible,
+.run:focus-visible{
+  outline:3px solid #fff;
+  outline-offset:3px;
+}
+.status{
+  min-height:2.1em;
+}
+@media (prefers-reduced-motion: reduce){
+  *,
+  *::before,
+  *::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    scroll-behavior:auto !important;
+    transition-duration:.01ms !important;
+  }
+}
+
+/* ===== Animacion de caminata de tortuga ===== */
+.turtle .shape{
+  transform-origin:center center;
+  will-change:transform;
+}
+.turtle.custom-skin .shape>img.moveSprite{
+  transform-origin:center center;
+  will-change:transform,filter;
+}
+.turtle.is-walking .shape{
+  animation:turtle-walk-body .28s ease-in-out infinite;
+}
+.turtle.is-turning .shape{
+  animation:turtle-turn-body .2s ease-in-out infinite;
+}
+.turtle.is-walking.custom-skin .shape>img.moveSprite{
+  animation:turtle-walk-sprite .28s ease-in-out infinite;
+}
+.turtle.is-turning.custom-skin .shape>img.moveSprite{
+  animation:turtle-turn-sprite .2s ease-in-out infinite;
+}
+.turtle.is-walking .l1,
+.turtle.is-walking .l4{
+  animation:turtle-leg-a .28s ease-in-out infinite;
+}
+.turtle.is-walking .l2,
+.turtle.is-walking .l3{
+  animation:turtle-leg-b .28s ease-in-out infinite;
+}
+.turtle.is-turning .leg{
+  animation:turtle-leg-turn .2s ease-in-out infinite;
+}
+@keyframes turtle-walk-body{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  25%{transform:translate3d(1px,-2px,0) rotate(2deg)}
+  50%{transform:translate3d(0,1px,0) rotate(0deg)}
+  75%{transform:translate3d(-1px,-2px,0) rotate(-2deg)}
+}
+@keyframes turtle-turn-body{
+  0%,100%{transform:scale(1) rotate(0deg)}
+  50%{transform:scale(.97,1.04) rotate(5deg)}
+}
+@keyframes turtle-walk-sprite{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.04,.96)}
+}
+@keyframes turtle-turn-sprite{
+  0%,100%{transform:rotate(0deg)}
+  50%{transform:rotate(-5deg)}
+}
+@keyframes turtle-leg-a{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(3px,-2px,0)}
+}
+@keyframes turtle-leg-b{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(-3px,2px,0)}
+}
+@keyframes turtle-leg-turn{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-2px,0)}
+}
+
+/* ===== Mundo 3: arboles frutales arcade para obstaculos ===== */
+.tile .bush{
+  width:88% !important;
+  height:92% !important;
+  position:relative !important;
+  z-index:3 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  filter:drop-shadow(0 7px 0 rgba(70,37,9,.55)) drop-shadow(0 10px 7px rgba(0,0,0,.18));
+  transform-origin:50% 92%;
+  animation:world3-tree-mix-sway 2.8s ease-in-out infinite;
+  will-change:transform,filter;
+}
+.tile .bush::before{
+  content:"";
+  position:absolute !important;
+  left:40% !important;
+  right:auto !important;
+  bottom:4% !important;
+  width:21% !important;
+  height:58% !important;
+  z-index:1;
+  border:3px solid #552a0d !important;
+  border-radius:9px 9px 14px 14px !important;
+  background:
+    linear-gradient(90deg,rgba(255,224,142,.36),transparent 34% 62%,rgba(72,31,9,.32)),
+    repeating-linear-gradient(0deg,#8b551f 0 9px,#6f3c15 9px 15px) !important;
+  box-shadow:inset 0 0 0 2px rgba(255,220,138,.22), 0 3px 0 #3f1d08 !important;
+}
+.tile .bush::after{
+  content:"";
+  position:absolute;
+  inset:-3% -4% 15% -4%;
+  z-index:2;
+  border-radius:48% 48% 40% 40%;
+  animation:world3-tree-fruit-bob 1.55s ease-in-out infinite;
+  will-change:transform;
+}
+.tile:nth-child(3n+1) .bush{
+  animation-name:world3-tree-banana-sway;
+  animation-duration:2.45s;
+}
+.tile:nth-child(3n+1) .bush::after{
+  background:
+    radial-gradient(ellipse at 48% 18%,#9fff63 0 19%,transparent 20%),
+    radial-gradient(ellipse at 30% 28%,#3fd45d 0 24%,transparent 25%),
+    radial-gradient(ellipse at 68% 30%,#2fbf54 0 25%,transparent 26%),
+    radial-gradient(ellipse at 18% 49%,#17984c 0 23%,transparent 24%),
+    radial-gradient(ellipse at 82% 49%,#1ba351 0 24%,transparent 25%),
+    radial-gradient(ellipse at 50% 54%,#20b65a 0 33%,transparent 34%),
+    radial-gradient(ellipse at 34% 58%,#ffe36a 0 5%,#c98d13 6% 7%,transparent 8%),
+    radial-gradient(ellipse at 42% 63%,#ffe36a 0 5%,#c98d13 6% 7%,transparent 8%),
+    radial-gradient(ellipse at 55% 61%,#ffe36a 0 5%,#c98d13 6% 7%,transparent 8%);
+}
+.tile:nth-child(3n+1) .bush::before{
+  transform:skewX(-5deg);
+}
+.tile:nth-child(3n+2) .bush{
+  animation-name:world3-tree-mango-sway;
+  animation-duration:3s;
+}
+.tile:nth-child(3n+2) .bush::after{
+  background:
+    radial-gradient(circle at 28% 34%,#9bfd63 0 20%,transparent 21%),
+    radial-gradient(circle at 50% 22%,#63db55 0 26%,transparent 27%),
+    radial-gradient(circle at 72% 35%,#2fab54 0 25%,transparent 26%),
+    radial-gradient(circle at 23% 57%,#168946 0 25%,transparent 26%),
+    radial-gradient(circle at 56% 60%,#1aa54f 0 34%,transparent 35%),
+    radial-gradient(circle at 73% 59%,#137a3f 0 23%,transparent 24%),
+    radial-gradient(circle at 36% 45%,#ffba32 0 6%,#e35d24 7% 9%,transparent 10%),
+    radial-gradient(circle at 61% 38%,#ffd35c 0 5%,#e86725 6% 8%,transparent 9%),
+    radial-gradient(circle at 51% 66%,#ffb334 0 6%,#da5a20 7% 9%,transparent 10%);
+}
+.tile:nth-child(3n) .bush{
+  animation-name:world3-tree-mix-sway;
+  animation-duration:2.7s;
+}
+.tile:nth-child(3n) .bush::after{
+  background:
+    radial-gradient(ellipse at 50% 16%,#a9ff73 0 18%,transparent 19%),
+    radial-gradient(circle at 30% 31%,#48cf59 0 25%,transparent 26%),
+    radial-gradient(circle at 70% 32%,#36bb51 0 25%,transparent 26%),
+    radial-gradient(circle at 20% 55%,#128646 0 24%,transparent 25%),
+    radial-gradient(circle at 50% 59%,#1ea751 0 34%,transparent 35%),
+    radial-gradient(circle at 82% 56%,#177e42 0 23%,transparent 24%),
+    radial-gradient(ellipse at 39% 64%,#ffe66b 0 5%,#c58a12 6% 7%,transparent 8%),
+    radial-gradient(ellipse at 48% 69%,#ffe66b 0 5%,#c58a12 6% 7%,transparent 8%),
+    radial-gradient(circle at 62% 47%,#ffbd34 0 6%,#df5c22 7% 9%,transparent 10%),
+    radial-gradient(circle at 70% 64%,#ffd45b 0 5%,#db5d23 6% 8%,transparent 9%);
+}
+.tile:nth-child(4n) .bush{animation-delay:-.55s}
+.tile:nth-child(5n) .bush{animation-delay:-1.15s}
+.tile:nth-child(7n) .bush{animation-delay:-1.7s}
+.tile:nth-child(2n) .bush::after{animation-delay:-.35s}
+.tile:nth-child(5n) .bush::after{animation-delay:-.85s}
+@keyframes world3-tree-banana-sway{
+  0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}
+  45%{transform:translate3d(1px,-2px,0) rotate(2.5deg)}
+  70%{transform:translate3d(-1px,-1px,0) rotate(.5deg)}
+}
+@keyframes world3-tree-mango-sway{
+  0%,100%{transform:translate3d(0,0,0) rotate(1deg) scaleY(1)}
+  50%{transform:translate3d(0,-3px,0) rotate(-2deg) scaleY(1.02)}
+}
+@keyframes world3-tree-mix-sway{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  35%{transform:translate3d(-1px,-2px,0) rotate(-2deg)}
+  68%{transform:translate3d(1px,-1px,0) rotate(1.8deg)}
+}
+@keyframes world3-tree-fruit-bob{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-2px,0)}
+}
+
+/* Frutas visibles sobre la copa */
+.tile:nth-child(3n+1) .bush::after{
+  background:
+    radial-gradient(ellipse at 34% 58%,#fff176 0 7%,#d08c11 8% 10%,transparent 11%),
+    radial-gradient(ellipse at 44% 65%,#fff176 0 7%,#d08c11 8% 10%,transparent 11%),
+    radial-gradient(ellipse at 56% 61%,#fff176 0 7%,#d08c11 8% 10%,transparent 11%),
+    radial-gradient(ellipse at 48% 18%,#9fff63 0 19%,transparent 20%),
+    radial-gradient(ellipse at 30% 28%,#3fd45d 0 24%,transparent 25%),
+    radial-gradient(ellipse at 68% 30%,#2fbf54 0 25%,transparent 26%),
+    radial-gradient(ellipse at 18% 49%,#17984c 0 23%,transparent 24%),
+    radial-gradient(ellipse at 82% 49%,#1ba351 0 24%,transparent 25%),
+    radial-gradient(ellipse at 50% 54%,#20b65a 0 33%,transparent 34%) !important;
+}
+.tile:nth-child(3n+2) .bush::after{
+  background:
+    radial-gradient(circle at 36% 45%,#ffc640 0 8%,#e35d24 9% 12%,transparent 13%),
+    radial-gradient(circle at 61% 38%,#ffd761 0 7%,#e86725 8% 11%,transparent 12%),
+    radial-gradient(circle at 51% 66%,#ffba36 0 8%,#da5a20 9% 12%,transparent 13%),
+    radial-gradient(circle at 28% 34%,#9bfd63 0 20%,transparent 21%),
+    radial-gradient(circle at 50% 22%,#63db55 0 26%,transparent 27%),
+    radial-gradient(circle at 72% 35%,#2fab54 0 25%,transparent 26%),
+    radial-gradient(circle at 23% 57%,#168946 0 25%,transparent 26%),
+    radial-gradient(circle at 56% 60%,#1aa54f 0 34%,transparent 35%),
+    radial-gradient(circle at 73% 59%,#137a3f 0 23%,transparent 24%) !important;
+}
+.tile:nth-child(3n) .bush::after{
+  background:
+    radial-gradient(ellipse at 39% 64%,#fff176 0 7%,#d08c11 8% 10%,transparent 11%),
+    radial-gradient(ellipse at 49% 70%,#fff176 0 7%,#d08c11 8% 10%,transparent 11%),
+    radial-gradient(circle at 63% 47%,#ffc640 0 8%,#df5c22 9% 12%,transparent 13%),
+    radial-gradient(circle at 72% 64%,#ffd45b 0 7%,#db5d23 8% 11%,transparent 12%),
+    radial-gradient(ellipse at 50% 16%,#a9ff73 0 18%,transparent 19%),
+    radial-gradient(circle at 30% 31%,#48cf59 0 25%,transparent 26%),
+    radial-gradient(circle at 70% 32%,#36bb51 0 25%,transparent 26%),
+    radial-gradient(circle at 20% 55%,#128646 0 24%,transparent 25%),
+    radial-gradient(circle at 50% 59%,#1ea751 0 34%,transparent 35%),
+    radial-gradient(circle at 82% 56%,#177e42 0 23%,transparent 24%) !important;
+}
+
+/* ===== Mundo 3: tronco fijo y frutas reconocibles ===== */
+.tile .bush.tree{
+  width:88% !important;
+  height:92% !important;
+  position:relative !important;
+  background:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+  filter:drop-shadow(0 7px 0 rgba(70,37,9,.48)) drop-shadow(0 10px 7px rgba(0,0,0,.18));
+  transform:none !important;
+  animation:none !important;
+  overflow:visible !important;
+}
+.tile .bush.tree::before,
+.tile .bush.tree::after{
+  content:none !important;
+  display:none !important;
+}
+.tree-trunk{
+  position:absolute;
+  left:40%;
+  bottom:3%;
+  width:22%;
+  height:58%;
+  z-index:1;
+  border:3px solid #552a0d;
+  border-radius:8px 8px 15px 15px;
+  background:
+    linear-gradient(90deg,rgba(255,226,150,.35),transparent 35% 62%,rgba(63,27,8,.35)),
+    repeating-linear-gradient(0deg,#9a6129 0 9px,#704018 9px 15px);
+  box-shadow:inset 0 0 0 2px rgba(255,223,142,.2), 0 3px 0 #3f1d08;
+}
+.tree-crown{
+  position:absolute;
+  left:-5%;
+  right:-5%;
+  top:-6%;
+  height:78%;
+  z-index:2;
+  transform-origin:50% 78%;
+  animation:world3-crown-sway 2.25s ease-in-out infinite;
+  will-change:transform;
+}
+.leaf{
+  position:absolute;
+  display:block;
+  border:4px solid #0b733e;
+  border-radius:52% 48% 46% 54%;
+  background:linear-gradient(135deg,#9dff65 0 18%,#41cf5b 19% 62%,#159249 63% 100%);
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.22), inset 0 -5px 0 rgba(4,91,44,.22);
+}
+.leaf-a{left:28%;top:0;width:34%;height:38%;border-radius:55% 45% 52% 48%}
+.leaf-b{left:10%;top:22%;width:37%;height:43%;transform:rotate(-24deg)}
+.leaf-c{right:10%;top:20%;width:39%;height:45%;transform:rotate(24deg)}
+.leaf-d{left:25%;top:35%;width:39%;height:44%;transform:rotate(-8deg)}
+.leaf-e{right:25%;top:37%;width:35%;height:40%;transform:rotate(8deg)}
+.fruit-layer{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  animation:world3-fruit-bob 1.2s ease-in-out infinite;
+  will-change:transform;
+}
+.tree-banana .tree-crown{animation-name:world3-crown-banana-sway}
+.tree-mango .tree-crown{animation-name:world3-crown-mango-sway;animation-duration:2.55s}
+.tree-mix .tree-crown{animation-name:world3-crown-mix-sway;animation-duration:2.4s}
+.banana,
+.mango{
+  position:absolute;
+  display:block;
+  z-index:5;
+}
+.banana{
+  width:30%;
+  height:17%;
+  border-bottom:9px solid #ffe750;
+  border-left:4px solid #bd8210;
+  border-right:4px solid #bd8210;
+  border-radius:0 0 999px 999px;
+  transform-origin:50% 50%;
+  filter:drop-shadow(0 2px 0 #8f5e0d);
+}
+.banana::before,
+.banana::after{
+  content:"";
+  position:absolute;
+  bottom:-8px;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#70400c;
+}
+.banana::before{left:-3px}
+.banana::after{right:-3px}
+.mango{
+  width:24%;
+  height:31%;
+  border:3px solid #9d3c12;
+  border-radius:52% 48% 58% 42%;
+  background:
+    radial-gradient(circle at 32% 30%,#fff18a 0 16%,transparent 17%),
+    linear-gradient(135deg,#ffd55f 0 28%,#ff982f 29% 66%,#d94323 67% 100%);
+  box-shadow:inset -3px -4px 0 rgba(126,36,13,.25), 0 2px 0 #7b2b0d;
+}
+.mango::before{
+  content:"";
+  position:absolute;
+  left:44%;
+  top:-8px;
+  width:46%;
+  height:34%;
+  border-radius:100% 0 100% 0;
+  background:#43c355;
+  border:2px solid #12672f;
+  transform:rotate(28deg);
+}
+.b1{left:22%;top:49%;transform:rotate(18deg)}
+.b2{left:37%;top:61%;transform:rotate(-8deg)}
+.b3{left:52%;top:49%;transform:rotate(20deg)}
+.m1{left:25%;top:39%;transform:rotate(-14deg)}
+.m2{left:49%;top:31%;transform:rotate(12deg)}
+.m3{left:45%;top:58%;transform:rotate(-4deg)}
+.tree-mix .b1{left:22%;top:58%;transform:rotate(14deg)}
+.tree-mix .b2{left:39%;top:67%;transform:rotate(-10deg)}
+.tree-mix .m1{left:54%;top:41%;transform:rotate(12deg)}
+.tree-mix .m2{left:64%;top:61%;transform:rotate(-8deg)}
+.tile:nth-child(4n) .tree-crown{animation-delay:-.45s}
+.tile:nth-child(5n) .tree-crown{animation-delay:-.9s}
+.tile:nth-child(2n) .fruit-layer{animation-delay:-.35s}
+@keyframes world3-crown-banana-sway{
+  0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}
+  50%{transform:translate3d(1px,-2px,0) rotate(2deg)}
+}
+@keyframes world3-crown-mango-sway{
+  0%,100%{transform:translate3d(0,0,0) rotate(1deg)}
+  50%{transform:translate3d(-1px,-2px,0) rotate(-2deg)}
+}
+@keyframes world3-crown-mix-sway{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  35%{transform:translate3d(-1px,-2px,0) rotate(-1.6deg)}
+  70%{transform:translate3d(1px,-1px,0) rotate(1.6deg)}
+}
+@keyframes world3-fruit-bob{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-2px,0)}
+}
+
+
+/* ===== Secret hardcore presentation ===== */
+body.secret-mode{background:#16202c}
+body.secret-mode .app{background:linear-gradient(90deg,#090d18 0 105px,#273044 105px 48%,#242b37 48%) !important}
+body.secret-mode .program{background:linear-gradient(180deg,#273044,#18202e) !important}
+body.secret-mode .toolbar{background:#090d18 !important}
+body.secret-mode .game{background:linear-gradient(#1a2840 0 34%,#344250 34% 72%,#141923 72%) !important}
+body.secret-mode .game:before{background:radial-gradient(circle at 16% 90%,rgba(111,139,177,.34) 0 100px,transparent 101px),radial-gradient(circle at 80% 88%,rgba(95,121,161,.28) 0 125px,transparent 126px) !important;opacity:1 !important}
+body.secret-mode .board{border-color:#d5e7ff !important;box-shadow:0 8px 0 #8293ac,0 0 34px rgba(166,207,255,.46),0 18px 28px #0006 !important;background:#2b3545 !important}
+body.secret-mode .tile{background:#3d4b61 !important;border-color:#cce4ff44 !important}
+body.secret-mode .tile:nth-child(even){background:#303d50 !important}
+body.secret-mode .tile:after{background:#e8f4ff33 !important}
+body.secret-mode .apple,body.secret-mode .mushroom{background:linear-gradient(180deg,#ffe88b,#f5a742) !important;box-shadow:inset 0 0 0 4px #fff0b8,0 0 18px rgba(255,217,94,.55) !important}
+body.secret-mode .home{background:linear-gradient(180deg,#b9f4ff,#66b7ff) !important;box-shadow:inset 0 0 0 4px #e8fbff,0 0 18px rgba(112,196,255,.55) !important}
+body.secret-mode .bush{background:radial-gradient(circle at 25% 18%,#8ca0bd 0 25%,transparent 26%),radial-gradient(circle at 58% 20%,#7389a8 0 28%,transparent 29%),radial-gradient(circle at 45% 60%,#52657f 0 42%,transparent 43%),#34445c !important;box-shadow:0 8px 0 #202c3d !important}
+body.secret-mode .panel,body.secret-mode .workspace{box-shadow:0 0 0 3px rgba(205,229,255,.35),0 12px 28px #0005 !important}
+body.secret-mode .badge{background:#ffe08a !important;color:#312100 !important}
+body.boss-mode .game{background:linear-gradient(#250b22 0 34%,#42314c 34% 72%,#141018 72%) !important}
+body.boss-mode .board{border-color:#ffd479 !important;box-shadow:0 8px 0 #9a5e20,0 0 42px rgba(255,185,82,.6),0 18px 28px #0008 !important}
+body.boss-mode .tile{background:#4a334e !important;border-color:#ffd28c44 !important}
+body.boss-mode .tile:nth-child(even){background:#39293f !important}
+.endingBox{max-width:760px !important;background:#111827 !important;color:#f8fbff !important;border:3px solid #ffd479 !important;box-shadow:0 0 0 6px rgba(255,212,121,.18),0 18px 48px #000a !important}
+.endingBox h2{margin-top:0;color:#ffd479}
+.endingScene{text-align:center;position:relative;overflow:hidden;padding:4px 2px 8px}
+.endingSky{height:84px;border-radius:16px;background:linear-gradient(180deg,#263a66,#151c31);position:relative;margin-bottom:8px}
+.endingSky span{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffeeb0;box-shadow:0 0 18px #ffeeb0}
+.endingSky span:nth-child(1){left:18%;top:28px}.endingSky span:nth-child(2){left:52%;top:18px}.endingSky span:nth-child(3){right:18%;top:36px}
+.endingTurtle{font-size:56px;line-height:1;margin-top:-46px;filter:drop-shadow(0 8px 0 #0005)}
+.endingScene h3{font-size:28px;margin:10px 0 8px;color:#ffd479}
+.endingScene p{max-width:620px;margin:8px auto;line-height:1.45}
+.endingStats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.endingStats b,.endingStats span{background:#fff8e8;color:#172033;border-radius:10px;padding:8px 12px;font-weight:900}
+.endingClose{color:#c8e2ff;font-weight:800}
