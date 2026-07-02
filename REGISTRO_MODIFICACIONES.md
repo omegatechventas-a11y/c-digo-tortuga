@@ -28,4 +28,4 @@ Cada modificacion debe agregarse al inicio de la seccion "Historial", con esta e
 - Resumen: se creo este documento para registrar de forma ordenada las modificaciones realizadas en el repositorio.
 - Motivo: mantener trazabilidad permanente de los cambios hechos durante el trabajo colaborativo.
 - Verificacion: archivo creado en la rama `main` mediante el conector de GitHub.
-- Commit/PR: pendiente de completar con el SHA del commit generado por GitHub.
+- Commit/PR: `29c0ebab50827dc8519e07e2da6806344eef8544`
