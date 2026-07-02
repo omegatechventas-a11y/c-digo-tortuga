@@ -19,6 +19,12 @@ const WORLDS = [
     code: 'SENSOR101',
   },
   {
+    name: 'Mundo 2.1',
+    dir: 'mundo-2-1',
+    html: 'turtle_code_quest_2_1_if_misiones_html5.html',
+    code: 'IFMISION250',
+  },
+  {
     name: 'Mundo 3',
     dir: 'mundo-3',
     html: 'turtle_code_quest_102_136_v5_11_frente_corregido_html5.html',
@@ -48,10 +54,13 @@ function verifyScript(world) {
     ['function secretStart()', 'inicio de niveles secretos'],
     ['function visibleLevelLimit()', 'limite visible de niveles'],
     ['function hardcoreCodeUnlocked()', 'codigo hardcore guardado'],
+    ['function teacherAccessUnlocked()', 'codigo docente de navegacion guardado'],
     ['function openHardcoreAccess()', 'modal de codigo hardcore'],
     ['function validateHardcoreCode()', 'validacion de codigo hardcore'],
     [world.code, `codigo docente ${world.code}`],
     ['HARDCORE2026', 'codigo maestro docente'],
+    ['DOCENTE2026', 'codigo docente de navegacion libre'],
+    ['TEACHER_ACCESS_KEY', 'clave local de navegacion docente'],
   ];
 
   required.forEach(([needle, label]) => assertIncludes(script, needle, `${world.name} ${label}`));

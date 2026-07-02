@@ -18,6 +18,13 @@ $worlds = @(
     Title = "Turtle Code Quest Mundo 2"
   },
   @{
+    Dir = "mundo-2-1"
+    Html = "turtle_code_quest_2_1_if_misiones_html5.html"
+    Zip = "turtle_code_quest_2_1_if_misiones_scorm12.zip"
+    Identifier = "turtle-code-quest-mundo-2-1"
+    Title = "Turtle Code Quest Mundo 2.1 IF Misiones"
+  },
+  @{
     Dir = "mundo-3"
     Html = "turtle_code_quest_102_136_v5_11_frente_corregido_html5.html"
     Zip = "turtle_code_quest_102_136_v5_11_frente_corregido_scorm12.zip"

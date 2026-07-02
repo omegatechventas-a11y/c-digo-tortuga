@@ -6,6 +6,7 @@ Juego educativo HTML5/SCORM para enseñar programacion a estudiantes de 7° medi
 ## Estructura actual
 - `mundo-1/`: Mundo 1 con `index.html`, `styles.css`, `game.js` y paquete SCORM.
 - `mundo-2/`: Mundo 2 con `index.html`, `styles.css`, `game.js` y paquete SCORM.
+- `mundo-2-1/`: Mundo 2.1 alterno con 50 misiones IF, captura/deposito, vidas y boss final.
 - `mundo-3/`: Mundo 3 con `index.html`, `styles.css`, `game.js` y paquete SCORM.
 - Cada mundo conserva su archivo HTML con el nombre original como lanzador alterno.
 - Los ZIP SCORM lanzan `index.html` e incluyen `styles.css`, `game.js` y el HTML original.
@@ -13,6 +14,7 @@ Juego educativo HTML5/SCORM para enseñar programacion a estudiantes de 7° medi
 ## Versiones actuales
 - Mundo 1: niveles 1-66 + 3 niveles secretos hardcore.
 - Mundo 2: niveles 67-101 + 3 niveles secretos hardcore.
+- Mundo 2.1: niveles 201-250, alterno hardcore pedagogico de condicionales con misiones de captura/deposito.
 - Mundo 3: niveles 102-136 + 3 niveles secretos hardcore, incluyendo Boss final.
 
 ## Reglas pedagogicas importantes
@@ -32,8 +34,14 @@ Juego educativo HTML5/SCORM para enseñar programacion a estudiantes de 7° medi
 ## Codigos hardcore docentes
 - Mundo 1: `NIEVE66`
 - Mundo 2: `SENSOR101`
+- Mundo 2.1: `IFMISION250`
 - Mundo 3: `CIMA136`
 - Codigo maestro para cualquier mundo: `HARDCORE2026`
+
+## Codigo docente de navegacion libre
+- Cualquier mundo: `DOCENTE2026`
+- Permite al docente usar Previous y Next para navegar todos los niveles del mundo sin depender de estrellas/copas.
+- Tambien deja visibles los niveles secretos para revision docente.
 
 ## Reglas visuales
 - En tienda se conserva la imagen bonita frontal/lateral de cada tortuga.

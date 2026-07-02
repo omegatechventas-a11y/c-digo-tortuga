@@ -761,3 +761,166 @@ body.boss-mode .tile:nth-child(even){background:#39293f !important}
 .endingStats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
 .endingStats b,.endingStats span{background:#fff8e8;color:#172033;border-radius:10px;padding:8px 12px;font-weight:900}
 .endingClose{color:#c8e2ff;font-weight:800}
+
+/* ===== Sistema de vidas Mundo 2 ===== */
+.counter.livesCounter{
+  min-width:116px;
+  background:#fff4f6;
+  color:#8f1426;
+}
+.counter.livesCounter .ico{
+  color:#e5394f;
+  font-size:24px;
+}
+#livesCount{
+  min-width:60px;
+  color:#e5394f;
+  font-size:21px;
+  letter-spacing:1px;
+  text-align:center;
+}
+@media(max-width:1080px){
+  .counter.livesCounter{min-width:106px}
+  #livesCount{font-size:18px;min-width:52px}
+}
+@media(max-width:1180px){
+  .hud{gap:5px !important;padding-right:72px !important;justify-content:flex-end !important}
+  .hud .counter{min-width:0 !important;width:88px !important;max-width:88px !important;flex:0 0 88px !important;height:48px !important;font-size:15px !important;gap:4px !important}
+  .hud .counter .ico{font-size:20px !important}
+  .counter.livesCounter{min-width:0 !important;width:88px !important;flex-basis:88px !important}
+  #livesCount{font-size:15px;min-width:38px;letter-spacing:0}
+}
+@media(max-width:960px){
+  .hud{gap:4px !important;padding-right:64px !important}
+  .hud .counter{width:78px !important;max-width:78px !important;flex-basis:78px !important;font-size:13px !important}
+  .hud .counter .ico{font-size:18px !important}
+  .counter.livesCounter{width:78px !important;flex-basis:78px !important}
+  #livesCount{font-size:13px;min-width:34px}
+}
+
+/* ===== Tablero limpio y accesorios de tienda Mundo 2 / 2.1 ===== */
+.boardWrap,
+body.boss-mode .boardWrap,
+body.secret-mode .boardWrap{
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+.boardWrap::before,
+.boardWrap::after,
+body .boardWrap::before,
+body .boardWrap::after,
+body.boss-mode .boardWrap::before,
+body.boss-mode .boardWrap::after,
+body.secret-mode .boardWrap::before,
+body.secret-mode .boardWrap::after{
+  display:none !important;
+  content:none !important;
+}
+.board,
+body.boss-mode .board,
+body.secret-mode .board{
+  position:relative !important;
+  inset:auto !important;
+  width:100% !important;
+  height:100% !important;
+  border:5px solid rgba(74,125,32,.82) !important;
+  border-radius:18px !important;
+  box-shadow:0 8px 0 rgba(48,92,20,.82),0 18px 28px rgba(0,0,0,.24) !important;
+}
+body.boss-mode .board{
+  border-color:#ffb15a !important;
+  box-shadow:0 8px 0 rgba(93,34,16,.92),0 0 32px rgba(255,106,42,.36),0 18px 28px rgba(0,0,0,.34) !important;
+}
+body.secret-mode .board{
+  border-color:#d5e7ff !important;
+  box-shadow:0 8px 0 rgba(130,147,172,.9),0 0 28px rgba(166,207,255,.38),0 18px 28px rgba(0,0,0,.34) !important;
+}
+.turtle.custom-skin .shape>.turtleAccessory{
+  display:block !important;
+}
+.turtleAccessory{
+  position:absolute;
+  left:30%;
+  top:8%;
+  width:40%;
+  height:24%;
+  border-radius:50% 50% 40% 40%;
+  z-index:5;
+  pointer-events:none;
+  border:2px solid rgba(71,31,16,.78);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 3px 0 rgba(0,0,0,.2);
+  filter:drop-shadow(0 3px 2px rgba(0,0,0,.28));
+}
+.turtleAccessory::before{
+  content:"";
+  position:absolute;
+  left:-18%;
+  right:-18%;
+  bottom:-20%;
+  height:38%;
+  border-radius:50%;
+  background:inherit;
+  border:inherit;
+  border-top:0;
+}
+.turtleAccessory.hat-red,
+.shopAccessoryPreview.hat-red{
+  background:linear-gradient(180deg,#ff6f5d 0%,#ee3434 52%,#b91724 100%);
+}
+.turtleAccessory.hat-green,
+.shopAccessoryPreview.hat-green{
+  background:linear-gradient(180deg,#77dd79 0%,#2ebc59 52%,#16823b 100%);
+}
+.shopSectionTitle{
+  margin:16px 0 8px;
+  color:#124260;
+  font-size:18px;
+  font-weight:900;
+}
+.shopAccessoryGrid .shopItem{
+  min-height:230px !important;
+}
+.shopAccessoryItem .shopImgWrap{
+  aspect-ratio:1.35/1 !important;
+}
+.shopAccessoryPreview{
+  position:relative;
+  width:88px;
+  height:50px;
+  border-radius:50% 50% 38% 38%;
+  border:4px solid rgba(71,31,16,.75);
+  box-shadow:inset 0 8px 0 rgba(255,255,255,.32),0 7px 0 rgba(0,0,0,.16);
+}
+.shopAccessoryPreview::before{
+  content:"";
+  position:absolute;
+  left:-20px;
+  right:-20px;
+  bottom:-11px;
+  height:22px;
+  border-radius:50%;
+  background:inherit;
+  border:4px solid rgba(71,31,16,.75);
+  border-top:0;
+}
+.shopAccessoryPreview.noAccessory{
+  width:100px;
+  height:64px;
+  border:2px dashed #b9cfe2;
+  background:#f3f9ff;
+  color:#557087;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  font-weight:900;
+  line-height:1.05;
+  box-shadow:none;
+}
+.shopAccessoryPreview.noAccessory::before{
+  display:none;
+}
+/* ===== Fin tablero limpio y accesorios Mundo 2 / 2.1 ===== */

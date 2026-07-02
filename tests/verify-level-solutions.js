@@ -22,6 +22,13 @@ const WORLDS = [
     firstLevel: 67,
   },
   {
+    name: 'Mundo 2.1',
+    file: 'mundo-2-1/game.js',
+    constName: 'LEVELS',
+    itemField: 'mushrooms',
+    firstLevel: 201,
+  },
+  {
     name: 'Mundo 3',
     file: 'mundo-3/game.js',
     constName: 'LEVELS',
@@ -146,6 +153,15 @@ function requiredBlocksForLevel(level) {
   }
 
   return [...new Set(required)];
+}
+
+function missingMinimumCounts(level, solution) {
+  const missing = [];
+  const count = (cmd) => solution.filter((item) => item === cmd).length;
+  if (level.minIfClear && count('IF_CLEAR') < level.minIfClear) missing.push(`IF_CLEAR x${level.minIfClear}`);
+  if (level.minIfApple && count('IF_APPLE') < level.minIfApple) missing.push(`IF_APPLE x${level.minIfApple}`);
+  if (level.minElse && count('ELSE') < level.minElse) missing.push(`ELSE x${level.minElse}`);
+  return missing;
 }
 
 function createState(level) {
@@ -321,12 +337,20 @@ function validateLevel(world, level, index) {
     return { ok: false, message: `${world.name} nivel ${number}: no tiene solucion declarada` };
   }
 
-  if (world.name === 'Mundo 2') {
+  if (world.name === 'Mundo 2' || world.name === 'Mundo 2.1') {
     const missing = requiredBlocksForLevel(level).filter((cmd) => !program.includes(cmd));
     if (missing.length) {
       return {
         ok: false,
         message: `${world.name} nivel ${number}: la solucion declarada no usa bloques obligatorios (${missing.join(', ')})`,
+      };
+    }
+
+    const missingCounts = missingMinimumCounts(level, program);
+    if (missingCounts.length) {
+      return {
+        ok: false,
+        message: `${world.name} nivel ${number}: la solucion declarada no alcanza los minimos de sensores (${missingCounts.join(', ')})`,
       };
     }
   }
